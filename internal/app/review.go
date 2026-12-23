@@ -145,7 +145,7 @@ func (a *App) Review(ctx context.Context, req ReviewRequest) (*ReviewResult, err
 	if req.Number == 0 {
 		// A local review needs no forge: the remote only names the
 		// repository in the manifest, when there is one.
-		if repo, err = git.Repository(ctx, cfg.Forge.Remote); err != nil {
+		if repo, err = factory.Repository(ctx, git, cfg.Forge); err != nil {
 			log.Debug("remote not resolved, the run will not name a repository", "remote", cfg.Forge.Remote, "error", err)
 			repo = domain.Repository{}
 		}
@@ -154,7 +154,7 @@ func (a *App) Review(ctx context.Context, req ReviewRequest) (*ReviewResult, err
 		}
 		log.Info("reviewing local commits", "base", pr.Base.Branch, "head", pr.Head.Branch, "files", len(pr.ChangedFiles))
 	} else {
-		if repo, err = git.Repository(ctx, cfg.Forge.Remote); err != nil {
+		if repo, err = factory.Repository(ctx, git, cfg.Forge); err != nil {
 			return nil, err
 		}
 		if !factory.MatchesRepository(cfg.Forge, repo) {

@@ -56,12 +56,9 @@ func New(baseURL, token string, hc *http.Client) (*Client, error) {
 func (c *Client) Name() string { return "gitlab" }
 
 // projectPath is the API path of the project, identified by its namespaced
-// path encoded as a single segment ("group%2Fproject"), as GitLab expects.
-//
-// ponytail: gitrepo.ParseRemoteURL keeps the last two segments of the remote
-// path, so a project in a nested subgroup resolves to the wrong namespace.
-// Flat group/project works; deeper paths need the parser to know where the
-// instance root ends.
+// path encoded as a single segment ("group%2Fsubgroup%2Fproject"), as GitLab
+// expects. The owner is the whole namespace: factory.Repository resolves the
+// remote that way for GitLab.
 func projectPath(repo domain.Repository) string {
 	return "/projects/" + url.PathEscape(repo.Owner+"/"+repo.Name)
 }
