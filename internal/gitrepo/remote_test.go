@@ -39,6 +39,10 @@ func TestParseNamespacedRemoteURL(t *testing.T) {
 		// An instance under a sub-path: the HTTPS remote carries it, the SSH one does not.
 		{"https://git.example.com/gitlab/group/sub/project.git", "/gitlab", [3]string{"git.example.com", "group/sub", "project"}},
 		{"git@git.example.com:group/sub/project.git", "/gitlab", [3]string{"git.example.com", "group/sub", "project"}},
+		// An SSH remote never carries the sub-path: a group named like it stays in the namespace.
+		{"git@git.example.com:gitlab/sub/project.git", "/gitlab", [3]string{"git.example.com", "gitlab/sub", "project"}},
+		{"ssh://git@git.example.com:2222/gitlab/sub/project.git", "/gitlab", [3]string{"git.example.com", "gitlab/sub", "project"}},
+		{"http://git.example.com/gitlab/gitlab/sub/project.git", "/gitlab", [3]string{"git.example.com", "gitlab/sub", "project"}},
 		{"https://git.example.com/GitLab/group/project", "gitlab/", [3]string{"git.example.com", "group", "project"}},
 		// A group named like the sub-path, with nothing after it but the project, is a group.
 		{"https://git.example.com/gitlab/project", "/gitlab", [3]string{"git.example.com", "gitlab", "project"}},

@@ -15,6 +15,8 @@ func TestRepository(t *testing.T) {
 		{"init", "-q"},
 		{"remote", "add", "origin", "https://gitlab.com/gammeo/hello/prospection.git"},
 		{"remote", "add", "gitea", "https://git.example.com/gitea/owner/repo.git"},
+		{"remote", "add", "subpath", "https://git.example.com/gitlab/group/sub/project.git"},
+		{"remote", "add", "subpath-ssh", "git@git.example.com:gitlab/sub/project.git"},
 	} {
 		cmd := exec.Command("git", args...)
 		cmd.Dir = dir
@@ -33,6 +35,10 @@ func TestRepository(t *testing.T) {
 	}{
 		{config.ForgeConfig{Provider: config.ProviderGitLab, Remote: "origin", BaseURL: "https://gitlab.com"}, "gammeo/hello", "prospection"},
 		{config.ForgeConfig{Provider: config.ProviderGitLab, Remote: "origin", BaseURL: "https://gitlab.com/api/v4/"}, "gammeo/hello", "prospection"},
+		// A GitLab instance under a sub-path: base_url says which part of an
+		// HTTPS remote to drop, and an SSH remote is left whole.
+		{config.ForgeConfig{Provider: config.ProviderGitLab, Remote: "subpath", BaseURL: "https://git.example.com/gitlab"}, "group/sub", "project"},
+		{config.ForgeConfig{Provider: config.ProviderGitLab, Remote: "subpath-ssh", BaseURL: "https://git.example.com/gitlab/api/v4"}, "gitlab/sub", "project"},
 		// Gitea keeps owner/repo, whatever sub-path its instance is served under.
 		{config.ForgeConfig{Provider: config.ProviderGitea, Remote: "gitea", BaseURL: "https://git.example.com/gitea"}, "owner", "repo"},
 	}
