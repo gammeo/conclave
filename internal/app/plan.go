@@ -67,7 +67,7 @@ func (a *App) Plan(ctx context.Context, req PlanRequest) (*PlanResult, error) {
 	if err != nil {
 		return nil, err
 	}
-	repo, err := git.Repository(ctx, cfg.Forge.Remote)
+	repo, err := factory.Repository(ctx, git, cfg.Forge)
 	if err != nil {
 		return nil, err
 	}

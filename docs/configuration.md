@@ -61,7 +61,7 @@ The file is trusted as much as the `.conclave.yaml` of the working directory, wh
 
 `forge.base_url` means two different things. For GitHub it is the API root, `https://api.github.com` or `https://ghe.example.com/api/v3`. For Gitea and for GitLab it is the public instance URL, `https://git.example.com` or `https://gitlab.com`, sub-path included if there is one; Conclave appends `/api/v1` and `/api/v4` itself.
 
-On GitLab the number Conclave uses is the merge request `iid`, the one the web UI shows, not the instance-wide `id`. The project is taken from the Git remote as `group/project`: a project in a nested subgroup is not resolved yet. `conclave loop` publishes a review as a note followed, for an approval, by an approval of the head reviewed; see [loop](loop.md).
+On GitLab the number Conclave uses is the merge request `iid`, the one the web UI shows, not the instance-wide `id`. The project is taken from the Git remote with its whole namespace, `group/subgroup/project`, minus the path the instance is served under when `base_url` has one. `conclave loop` publishes a review as a note followed, for an approval, by an approval of the head reviewed; see [loop](loop.md).
 
 ## Agents
 

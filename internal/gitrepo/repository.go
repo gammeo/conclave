@@ -125,6 +125,16 @@ func (g *Git) Repository(ctx context.Context, remote string) (domain.Repository,
 	return ParseRemoteURL(u)
 }
 
+// NamespacedRepository resolves the named remote like Repository, keeping the
+// whole namespace as the owner: see ParseNamespacedRemoteURL.
+func (g *Git) NamespacedRepository(ctx context.Context, remote, basePath string) (domain.Repository, error) {
+	u, err := g.RemoteURL(ctx, remote)
+	if err != nil {
+		return domain.Repository{}, err
+	}
+	return ParseNamespacedRemoteURL(u, basePath)
+}
+
 // HasCommit reports whether the commit exists locally.
 func (g *Git) HasCommit(ctx context.Context, sha string) bool {
 	_, err := g.run(ctx, "cat-file", "-e", sha+"^{commit}")

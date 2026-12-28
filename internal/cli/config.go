@@ -64,7 +64,7 @@ func runConfigValidate(ctx context.Context, args []string, stdout, stderr io.Wri
 		fail("git repository: %v", err)
 	} else {
 		fmt.Fprintf(stdout, "✓ git repository: %s\n", git.Root())
-		repo, err := git.Repository(ctx, cfg.Forge.Remote)
+		repo, err := factory.Repository(ctx, git, cfg.Forge)
 		if err != nil {
 			fail("remote %s: %v", cfg.Forge.Remote, err)
 		} else if !factory.MatchesRepository(cfg.Forge, repo) {
