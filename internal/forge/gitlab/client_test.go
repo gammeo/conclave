@@ -219,6 +219,28 @@ func TestGitLabBadAuth(t *testing.T) {
 	}
 }
 
+// TestGitLabSubgroupPath checks that a project in a nested subgroup reaches
+// the API as one segment holding its whole namespace, escaped once.
+func TestGitLabSubgroupPath(t *testing.T) {
+	var got string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = r.URL.EscapedPath()
+		w.Write(fixture(t, "get-mr.json"))
+	}))
+	t.Cleanup(srv.Close)
+	c, err := New(srv.URL, "tok", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	repo := domain.Repository{Host: "gitlab.example.com", Owner: "group/sub", Name: "proj"}
+	if _, err := c.GetPullRequest(context.Background(), repo, 42); err != nil {
+		t.Fatal(err)
+	}
+	if want := "/api/v4/projects/group%2Fsub%2Fproj/merge_requests/42"; got != want {
+		t.Errorf("path %q, want %q", got, want)
+	}
+}
+
 // TestGitLabReferencesBestEffort checks the contract: a forge that does not
 // expose the endpoint leaves the triage without references, not in error.
 func TestGitLabReferencesBestEffort(t *testing.T) {

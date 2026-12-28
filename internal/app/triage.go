@@ -60,7 +60,7 @@ func (a *App) Triage(ctx context.Context, req TriageRequest) (*TriageResult, err
 	if err != nil {
 		return nil, err
 	}
-	repo, err := git.Repository(ctx, cfg.Forge.Remote)
+	repo, err := factory.Repository(ctx, git, cfg.Forge)
 	if err != nil {
 		return nil, err
 	}

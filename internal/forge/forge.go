@@ -65,10 +65,13 @@ const (
 	StateAll    = "all"
 )
 
-var issueRefRe = regexp.MustCompile(`(?:^|[^\w/&])(?:([\w.-]+)/([\w.-]+))?#(\d+)\b`)
+// The owner group takes every segment but the last, so that a GitLab project
+// in a subgroup, group/subgroup/project#N, is recognised with its namespace.
+var issueRefRe = regexp.MustCompile(`(?:^|[^\w/&])(?:((?:[\w.-]+/)*[\w.-]+)/([\w.-]+))?#(\d+)\b`)
 
 // IssueReferences extracts every issue number referenced as #N or
-// owner/repo#N in text, not only those introduced by a closing keyword: a
+// owner/repo#N in text, the owner being a whole GitLab namespace when the
+// project sits in a subgroup, not only those introduced by a closing keyword: a
 // description that says "tracked separately (#16)" matters to a reviewer as
 // much as "fixes #12". Only references to the given repository (or bare #N)
 // are returned, deduplicated and in order of appearance.

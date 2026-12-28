@@ -15,3 +15,12 @@ func TestIssueReferences(t *testing.T) {
 		t.Errorf("got %v want %v", got, want)
 	}
 }
+
+func TestIssueReferencesNamespace(t *testing.T) {
+	repo := domain.Repository{Owner: "group/sub", Name: "proj"}
+	text := "Fixes group/sub/proj#3, see Group/Sub/Proj#4, not group/other/proj#5, sub/proj#6 or a/group/sub/proj#7, and #8"
+	got := IssueReferences(text, repo)
+	if want := []int64{3, 4, 8}; !reflect.DeepEqual(got, want) {
+		t.Errorf("got %v want %v", got, want)
+	}
+}

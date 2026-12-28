@@ -17,6 +17,7 @@ import (
 	"github.com/bornholm/conclave/internal/config"
 	"github.com/bornholm/conclave/internal/consolidation"
 	"github.com/bornholm/conclave/internal/domain"
+	"github.com/bornholm/conclave/internal/forge/factory"
 	"github.com/bornholm/conclave/internal/gitrepo"
 	"github.com/bornholm/conclave/internal/output"
 	"github.com/bornholm/conclave/internal/prompt"
@@ -104,7 +105,7 @@ func (a *App) Ask(ctx context.Context, req AskRequest) (*AskResult, error) {
 		}
 		// The remote is a convenience for the report header, not a
 		// requirement: a local repository with no forge is a valid project.
-		if repo, err := git.Repository(ctx, cfg.Forge.Remote); err == nil {
+		if repo, err := factory.Repository(ctx, git, cfg.Forge); err == nil {
 			repoName = repo.FullName()
 			manifest.Owner, manifest.Repo = repo.Owner, repo.Name
 		} else {
